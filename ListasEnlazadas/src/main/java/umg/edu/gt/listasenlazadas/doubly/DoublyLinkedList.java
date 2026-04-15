@@ -115,8 +115,24 @@ public class DoublyLinkedList<T> {
      * @return nodos eliminados
      */
     public int clean() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar clean() en DoublyLinkedList.");
+    	int removed = 0;
+        DoublyNode<T> current = head;
+
+        while (current != null) {
+            DoublyNode<T> next = current.getNext();
+
+            current.setNext(null);
+            current.setPrevious(null);
+
+            current = next;
+            removed++;
+        }
+
+        head = null;
+        tail = null;
+        size = 0;
+
+        return removed;
     }
 
     /**
@@ -124,8 +140,21 @@ public class DoublyLinkedList<T> {
      * Invierte la lista in-place, actualizando enlaces next/previous.
      */
     public void reverseInPlace() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar reverseInPlace() en DoublyLinkedList.");
+    	DoublyNode<T> current = head;
+        DoublyNode<T> temp = null;
+
+        // Intercambiar next y previous en cada nodo
+        while (current != null) {
+            temp = current.getNext();
+            current.setNext(current.getPrevious());
+            current.setPrevious(temp);
+            current = temp;
+        }
+
+        // Intercambiar head y tail
+        temp = head;
+        head = tail;
+        tail = temp;
     }
 
     /**
@@ -135,8 +164,35 @@ public class DoublyLinkedList<T> {
      * @return cantidad de nodos eliminados
      */
     public int removeDuplicates() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar removeDuplicates() en DoublyLinkedList.");
+    	int removed = 0;
+        DoublyNode<T> current = head;
+
+        while (current != null) {
+            DoublyNode<T> runner = current.getNext();
+
+            while (runner != null) {
+                DoublyNode<T> next = runner.getNext();
+
+                if (isSameValue(current.getValue(), runner.getValue())) {
+                    // eliminar runner
+                    if (runner == tail) {
+                        tail = runner.getPrevious();
+                        tail.setNext(null);
+                    } else {
+                        runner.getPrevious().setNext(runner.getNext());
+                        runner.getNext().setPrevious(runner.getPrevious());
+                    }
+                    removed++;
+                    size--;
+                }
+
+                runner = next;
+            }
+
+            current = current.getNext();
+        }
+
+        return removed;
     }
 
     public String toForwardString() {
